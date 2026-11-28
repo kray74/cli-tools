@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name: chezmoi
-Version: 2.74.1
-Release: 2%{?dist}
+Version: 2.74.2
+Release: 1%{?dist}
 Summary: Manage your dotfiles across multiple diverse machines, securely
 License: MIT
 URL: https://github.com/twpayne/chezmoi
@@ -53,6 +53,9 @@ go test ./...
 %{zsh_completions_dir}/_%{name}
 
 %changelog
+* Sat Nov 28 2026 Vasiliy Biryukov <kray74vb@gmail.com> 2.74.2-1
+- chore(chezmoi): update to 2.74.2
+
 * Sun Nov 15 2026 Vasiliy Biryukov <kray74vb@gmail.com> 2.74.1-2
 - fix(chezmoi): add git-core to dependencies
 
