@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: zoxide
-Version: 0.10.0
+Version: 0.11.0
 Release: 1%{?dist}
 Summary: Smarter cd command, inspired by z and autojump
 
@@ -44,6 +44,9 @@ cargo test --release --locked
 %{zsh_completions_dir}/_%{name}
 
 %changelog
+* Sat Dec 5 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 0.11.0-1
+- chore(zoxide): update to 0.11.0
+
 * Sat Jul 11 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 0.10.0-1
 - chore(zoxide): update to 0.10.0
 
