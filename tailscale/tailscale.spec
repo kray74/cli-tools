@@ -2,8 +2,8 @@
 %global daemon tailscaled
 
 Name: tailscale
-Version: 1.104.7
-Release: 2%{?dist}
+Version: 1.106.4
+Release: 1%{?dist}
 Summary: The easiest, most secure way to use WireGuard and 2FA
 License: BSD-3-Clause
 URL: https://github.com/tailscale/tailscale
@@ -82,6 +82,9 @@ install -Dpm 0644 -t %{buildroot}%{_unitdir}/ cmd/%{daemon}/%{daemon}.service
 %dir %{_localstatedir}/cache/%{name}
 
 %changelog
+* Sat Dec 5 2026 Vasiliy Biryukov <kray74vb@gmail.com> 1.106.4-1
+- chore(tailscale): update to 1.106.4
+
 * Sun Nov 15 2026 Vasiliy Biryukov <kray74vb@gmail.com> 1.104.7-2
 - fix(tailscale): move go version check to the build time
 
