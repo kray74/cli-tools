@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: topgrade
-Version: 17.17.0
+Version: 18.0.0
 Release: 1%{?dist}
 Summary: Upgrade all the things
 License: GPL-3.0-or-later
@@ -48,6 +48,9 @@ cargo test --release --locked
 %{zsh_completions_dir}/_%{name}
 
 %changelog
+* Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 18.0.0-1
+- chore(topgrade): update to 18.0.0
+
 * Sat Nov 21 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 17.17.0-1
 - chore(topgrade): update to 17.17.0
 
