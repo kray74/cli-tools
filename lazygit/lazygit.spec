@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: lazygit
-Version: 0.67.0
+Version: 0.68.0
 Release: 1%{?dist}
 Summary: Simple terminal UI for git commands
 License: MIT
@@ -36,6 +36,9 @@ go test -short -skip="TestFailingFixture" ./...
 %{_bindir}/%{name}
 
 %changelog
+* Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.68.0-1
+- chore(lazygit): update to 0.68.0
+
 * Sat Dec 5 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.67.0-1
 - chore(lazygit): update to 0.67.0
 
