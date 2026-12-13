@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: chezmoi
-Version: 2.74.2
+Version: 2.75.0
 Release: 1%{?dist}
 Summary: Manage your dotfiles across multiple diverse machines, securely
 License: MIT
@@ -53,6 +53,9 @@ go test ./...
 %{zsh_completions_dir}/_%{name}
 
 %changelog
+* Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> 2.75.0-1
+- chore(chezmoi): update to 2.75.0
+
 * Sat Nov 28 2026 Vasiliy Biryukov <kray74vb@gmail.com> 2.74.2-1
 - chore(chezmoi): update to 2.74.2
 
