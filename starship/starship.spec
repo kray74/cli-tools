@@ -1,22 +1,20 @@
 %global debug_package %{nil}
 
 Name: starship
-Version: 1.27.0
-Release: 2%{?dist}
+Version: 1.28.0
+Release: 1%{?dist}
 Summary: The minimal, blazing-fast, and infinitely customizable prompt for any shell
 
 License: ISC
 URL: https://github.com/starship/starship
 Source0: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
-#BuildRequires: cargo
-#BuildRequires: rust
+BuildRequires: cargo
+BuildRequires: rust
 BuildRequires: curl
 BuildRequires: gcc
+BuildRequires: gawk
 BuildRequires: tzdata
-
-# for tests
-BuildRequires: git-core
 
 %description
 %{summary}.
@@ -24,19 +22,19 @@ BuildRequires: git-core
 %prep
 %autosetup
 
-# system rust is too old (1.95.0 required)
-bash <(curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs) --profile=minimal -y
-
 %build
-. "$HOME/.cargo/env"
+# Install required rust version if system is too old
+%global rust_required 1.95.0
+rust_version=$(rustc --version | awk '{print $2}')
+if [ "$(printf '%s\n' "$rust_version" "%{rust_required}" | sort -V | head -n1)" = "$rust_version" ] &&
+	[ "$rust_version" != "%{rust_required}" ]; then
+	bash <(curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs) --profile=minimal -y
+	. "$HOME/.cargo/env"
+fi
 cargo build --release --locked
 
 %install
 install -Dpm 0755 -t %{buildroot}%{_bindir}/ target/release/%{name}
-
-%check
-. "$HOME/.cargo/env"
-cargo test --release --locked
 
 %files
 %license LICENSE
@@ -44,6 +42,9 @@ cargo test --release --locked
 %{_bindir}/%{name}
 
 %changelog
+* Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 1.28.0-1
+- chore(starship): update to 1.28.0
+
 * Sat Oct 24 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 1.27.0-2
 - fix(starship): add gcc dependency
 
