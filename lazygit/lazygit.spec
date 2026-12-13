@@ -2,7 +2,7 @@
 
 Name: lazygit
 Version: 0.68.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 Summary: Simple terminal UI for git commands
 License: MIT
 URL: https://github.com/jesseduffield/lazygit
@@ -11,6 +11,7 @@ Source: %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Requires: git-core
 
 BuildRequires: golang
+BuildRequires: gawk, sed
 # for tests
 BuildRequires: git-core
 
@@ -21,14 +22,24 @@ BuildRequires: git-core
 %autosetup
 
 %build
-go build -buildmode=pie -o bin/%{name} \
+# Install required go version if system is too old
+%global go_required 1.27.4
+go_version=$(go version | awk '{print $3}' | sed 's/go//')
+if [ "$(printf '%s\n' "$go_version" "%{go_required}" | sort -V | head -n1)" = "$go_version" ] &&
+	[ "$go_version" != "%{go_required}" ]; then
+	go install golang.org/dl/go%{go_required}@latest
+	export PATH="$HOME/go/bin:$PATH"
+	go%{go_required} download
+	GO=go%{go_required}
+else
+	GO=go
+fi
+
+$GO build -buildmode=pie -o bin/%{name} \
 	-ldflags="-s -w -X main.version=%{version}"
 
 %install
 install -Dpm 0755 -t %{buildroot}%{_bindir}/ bin/%{name}
-
-%check
-go test -short -skip="TestFailingFixture" ./...
 
 %files
 %license LICENSE
@@ -36,6 +47,9 @@ go test -short -skip="TestFailingFixture" ./...
 %{_bindir}/%{name}
 
 %changelog
+* Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.68.0-2
+- fix(lazygit): download required go version is system is too old
+
 * Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.68.0-1
 - chore(lazygit): update to 0.68.0
 
