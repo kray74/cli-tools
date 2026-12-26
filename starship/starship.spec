@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name: starship
-Version: 1.28.0
+Version: 1.28.1
 Release: 1%{?dist}
 Summary: The minimal, blazing-fast, and infinitely customizable prompt for any shell
 
@@ -42,6 +42,9 @@ install -Dpm 0755 -t %{buildroot}%{_bindir}/ target/release/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Sat Dec 26 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 1.28.1-1
+- chore(starship): update to 1.28.1
+
 * Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> - 1.28.0-1
 - chore(starship): update to 1.28.0
 
