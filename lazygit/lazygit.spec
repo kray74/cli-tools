@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name: lazygit
-Version: 0.68.0
-Release: 2%{?dist}
+Version: 0.69.0
+Release: 1%{?dist}
 Summary: Simple terminal UI for git commands
 License: MIT
 URL: https://github.com/jesseduffield/lazygit
@@ -47,6 +47,9 @@ install -Dpm 0755 -t %{buildroot}%{_bindir}/ bin/%{name}
 %{_bindir}/%{name}
 
 %changelog
+* Sat Dec 26 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.69.0-1
+- chore(lazygit): update to 0.69.1
+
 * Sun Dec 13 2026 Vasiliy Biryukov <kray74vb@gmail.com> 0.68.0-2
 - fix(lazygit): download required go version is system is too old
 
